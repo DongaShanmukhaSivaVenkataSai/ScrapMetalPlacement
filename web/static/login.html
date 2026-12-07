@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in &middot; Yard Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="auth-page">
+
+  <aside class="auth-aside">
+    <span class="brand-title">Yard Operations</span>
+    <p class="auth-aside-lead">Where each load of scrap goes, which crane lifts it, and what each furnace charges next.</p>
+    <dl class="auth-facts">
+      <div><dt>11</dt><dd>storage bays</dd></div>
+      <div><dt>2</dt><dd>overhead cranes</dd></div>
+      <div><dt>4</dt><dd>steel furnaces</dd></div>
+    </dl>
+  </aside>
+
+  <main class="auth-card">
+    <h1 class="auth-title" id="auth-title">Sign in</h1>
+    <p class="auth-subtitle" id="auth-subtitle">Use your plant operator account to access the yard dashboard.</p>
+
+    <form id="auth-form" class="auth-form" novalidate>
+      <div class="auth-field" id="field-display-name" hidden>
+        <label for="input-display-name">Display name <span class="auth-optional">optional</span></label>
+        <input id="input-display-name" type="text" autocomplete="name" maxlength="64" placeholder="Shift Supervisor">
+      </div>
+      <div class="auth-field">
+        <label for="input-username">Username</label>
+        <input id="input-username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+      </div>
+      <div class="auth-field">
+        <label for="input-password">Password</label>
+        <input id="input-password" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="auth-field" id="field-confirm" hidden>
+        <label for="input-confirm">Confirm password</label>
+        <input id="input-confirm" type="password" autocomplete="new-password">
+      </div>
+
+      <div class="auth-error" id="auth-error" role="alert" hidden></div>
+
+      <button type="submit" class="btn btn-primary auth-submit" id="auth-submit">Sign in</button>
+    </form>
+
+    <p class="auth-footnote" id="auth-footnote">Accounts are issued by your plant administrator.</p>
+  </main>
+
+  <script src="/static/login.js"></script>
+</body>
+</html>

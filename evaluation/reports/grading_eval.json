@@ -1,0 +1,337 @@
+{
+  "accuracy": [
+    {
+      "source": "synthetic x1 photo(s)",
+      "samples": 300,
+      "category_accuracy": 0.759,
+      "grade_accuracy": 0.637,
+      "abstain_rate": 0.096,
+      "accuracy_when_confident": 0.766,
+      "empty_frames_abstained": 0.6,
+      "per_class": [
+        {
+          "label": "CAST_IRON",
+          "support": 30,
+          "precision": 0.815,
+          "recall": 0.733
+        },
+        {
+          "label": "DRI",
+          "support": 30,
+          "precision": 0.735,
+          "recall": 0.833
+        },
+        {
+          "label": "FERROUS_CARBON",
+          "support": 120,
+          "precision": 0.883,
+          "recall": 0.758
+        },
+        {
+          "label": "NON_FERROUS_ALU",
+          "support": 30,
+          "precision": 0.697,
+          "recall": 0.767
+        },
+        {
+          "label": "NON_FERROUS_COPPER",
+          "support": 30,
+          "precision": 0.545,
+          "recall": 0.8
+        },
+        {
+          "label": "STAINLESS_STEEL",
+          "support": 30,
+          "precision": 0.69,
+          "recall": 0.667
+        }
+      ],
+      "confusion": {
+        "FERROUS_CARBON": {
+          "FERROUS_CARBON": 91,
+          "DRI": 5,
+          "NON_FERROUS_COPPER": 20,
+          "CAST_IRON": 4
+        },
+        "CAST_IRON": {
+          "DRI": 4,
+          "CAST_IRON": 22,
+          "FERROUS_CARBON": 4
+        },
+        "DRI": {
+          "STAINLESS_STEEL": 2,
+          "DRI": 25,
+          "CAST_IRON": 1,
+          "FERROUS_CARBON": 2
+        },
+        "STAINLESS_STEEL": {
+          "NON_FERROUS_ALU": 10,
+          "STAINLESS_STEEL": 20
+        },
+        "NON_FERROUS_COPPER": {
+          "NON_FERROUS_COPPER": 24,
+          "FERROUS_CARBON": 6
+        },
+        "NON_FERROUS_ALU": {
+          "STAINLESS_STEEL": 7,
+          "NON_FERROUS_ALU": 23
+        }
+      }
+    },
+    {
+      "source": "synthetic x3 photo(s)",
+      "samples": 300,
+      "category_accuracy": 0.9,
+      "grade_accuracy": 0.752,
+      "abstain_rate": 0.152,
+      "accuracy_when_confident": 0.943,
+      "empty_frames_abstained": 0.8,
+      "per_class": [
+        {
+          "label": "CAST_IRON",
+          "support": 30,
+          "precision": 0.935,
+          "recall": 0.967
+        },
+        {
+          "label": "DRI",
+          "support": 30,
+          "precision": 0.926,
+          "recall": 0.833
+        },
+        {
+          "label": "FERROUS_CARBON",
+          "support": 120,
+          "precision": 0.942,
+          "recall": 0.942
+        },
+        {
+          "label": "NON_FERROUS_ALU",
+          "support": 30,
+          "precision": 0.794,
+          "recall": 0.9
+        },
+        {
+          "label": "NON_FERROUS_COPPER",
+          "support": 30,
+          "precision": 0.812,
+          "recall": 0.867
+        },
+        {
+          "label": "STAINLESS_STEEL",
+          "support": 30,
+          "precision": 0.885,
+          "recall": 0.767
+        }
+      ],
+      "confusion": {
+        "FERROUS_CARBON": {
+          "FERROUS_CARBON": 113,
+          "DRI": 1,
+          "NON_FERROUS_COPPER": 6
+        },
+        "CAST_IRON": {
+          "CAST_IRON": 29,
+          "DRI": 1
+        },
+        "DRI": {
+          "DRI": 25,
+          "CAST_IRON": 2,
+          "FERROUS_CARBON": 3
+        },
+        "STAINLESS_STEEL": {
+          "STAINLESS_STEEL": 23,
+          "NON_FERROUS_ALU": 7
+        },
+        "NON_FERROUS_COPPER": {
+          "NON_FERROUS_COPPER": 26,
+          "FERROUS_CARBON": 4
+        },
+        "NON_FERROUS_ALU": {
+          "NON_FERROUS_ALU": 27,
+          "STAINLESS_STEEL": 3
+        }
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "load": "clean_hms",
+      "expected": [
+        "ACCEPT"
+      ],
+      "correct_rate": 0.8,
+      "outcomes": {
+        "ACCEPT": 12,
+        "HOLD_FOR_INSPECTION": 3
+      }
+    },
+    {
+      "load": "rusty_hms",
+      "expected": [
+        "ACCEPT_WITH_CORRECTIONS"
+      ],
+      "correct_rate": 0.6,
+      "outcomes": {
+        "HOLD_FOR_INSPECTION": 3,
+        "ACCEPT_WITH_CORRECTIONS": 9,
+        "ACCEPT": 3
+      }
+    },
+    {
+      "load": "copper_in_hms",
+      "expected": [
+        "HOLD_FOR_INSPECTION"
+      ],
+      "correct_rate": 0.533,
+      "outcomes": {
+        "ACCEPT_WITH_CORRECTIONS": 7,
+        "HOLD_FOR_INSPECTION": 8
+      }
+    },
+    {
+      "load": "copper_wire",
+      "expected": [
+        "HOLD_FOR_INSPECTION"
+      ],
+      "correct_rate": 0.8,
+      "outcomes": {
+        "HOLD_FOR_INSPECTION": 12,
+        "ACCEPT_WITH_CORRECTIONS": 3
+      }
+    },
+    {
+      "load": "sponge_iron",
+      "expected": [
+        "ACCEPT"
+      ],
+      "correct_rate": 0.667,
+      "outcomes": {
+        "ACCEPT": 10,
+        "HOLD_FOR_INSPECTION": 5
+      }
+    },
+    {
+      "load": "cast_iron",
+      "expected": [
+        "ACCEPT"
+      ],
+      "correct_rate": 0.867,
+      "outcomes": {
+        "ACCEPT": 13,
+        "HOLD_FOR_INSPECTION": 2
+      }
+    },
+    {
+      "load": "empty_ground",
+      "expected": [
+        "HOLD_FOR_INSPECTION"
+      ],
+      "correct_rate": 0.733,
+      "outcomes": {
+        "HOLD_FOR_INSPECTION": 11,
+        "ACCEPT_WITH_CORRECTIONS": 4
+      }
+    }
+  ],
+  "decisions_3_photos": [
+    {
+      "load": "clean_hms",
+      "expected": [
+        "ACCEPT"
+      ],
+      "correct_rate": 0.667,
+      "outcomes": {
+        "ACCEPT": 10,
+        "HOLD_FOR_INSPECTION": 5
+      }
+    },
+    {
+      "load": "rusty_hms",
+      "expected": [
+        "ACCEPT_WITH_CORRECTIONS"
+      ],
+      "correct_rate": 0.4,
+      "outcomes": {
+        "HOLD_FOR_INSPECTION": 8,
+        "ACCEPT": 1,
+        "ACCEPT_WITH_CORRECTIONS": 6
+      }
+    },
+    {
+      "load": "copper_in_hms",
+      "expected": [
+        "HOLD_FOR_INSPECTION"
+      ],
+      "correct_rate": 1.0,
+      "outcomes": {
+        "HOLD_FOR_INSPECTION": 15
+      }
+    },
+    {
+      "load": "copper_wire",
+      "expected": [
+        "HOLD_FOR_INSPECTION"
+      ],
+      "correct_rate": 1.0,
+      "outcomes": {
+        "HOLD_FOR_INSPECTION": 15
+      }
+    },
+    {
+      "load": "sponge_iron",
+      "expected": [
+        "ACCEPT"
+      ],
+      "correct_rate": 0.4,
+      "outcomes": {
+        "HOLD_FOR_INSPECTION": 9,
+        "ACCEPT": 6
+      }
+    },
+    {
+      "load": "cast_iron",
+      "expected": [
+        "ACCEPT"
+      ],
+      "correct_rate": 0.867,
+      "outcomes": {
+        "ACCEPT": 13,
+        "HOLD_FOR_INSPECTION": 2
+      }
+    },
+    {
+      "load": "empty_ground",
+      "expected": [
+        "HOLD_FOR_INSPECTION"
+      ],
+      "correct_rate": 0.667,
+      "outcomes": {
+        "HOLD_FOR_INSPECTION": 10,
+        "ACCEPT_WITH_CORRECTIONS": 5
+      }
+    }
+  ],
+  "sanity": [
+    {
+      "name": "Rust deduction grows with rust",
+      "passed": true,
+      "detail": "clean 1.06% vs rusty 8.00%"
+    },
+    {
+      "name": "Net value <= gross value",
+      "passed": true,
+      "detail": "clean and rusty HMS loads"
+    },
+    {
+      "name": "Spectrometer overrides chemistry",
+      "passed": true,
+      "detail": "source=spectrometer, P=0.021"
+    },
+    {
+      "name": "Low metallization lowers value and yield",
+      "passed": true,
+      "detail": "84%: Rs 777,600, yield 0.8027; 92%: Rs 810,000, yield 0.8791"
+    }
+  ]
+}

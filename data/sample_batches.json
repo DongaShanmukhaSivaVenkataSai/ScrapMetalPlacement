@@ -1,0 +1,75 @@
+[
+  {
+    "batch_id": "TRK-101",
+    "metal_category": "FERROUS_CARBON",
+    "grade": "HMS-1",
+    "weight_tons": 25.0,
+    "volume_m3": 20.0,
+    "storage_required": "OPEN_YARD",
+    "production_priority": "MEDIUM",
+    "arrival_timestamp": "2026-09-05T08:30:00Z",
+    "storage_duration_hours": 0.0,
+    "description": "Standard incoming truck of Heavy Melting Scrap #1"
+  },
+  {
+    "batch_id": "TRK-102",
+    "metal_category": "FERROUS_CARBON",
+    "grade": "HMS-1",
+    "weight_tons": 30.0,
+    "volume_m3": 24.0,
+    "storage_required": "OPEN_YARD",
+    "production_priority": "URGENT",
+    "arrival_timestamp": "2026-09-05T09:00:00Z",
+    "storage_duration_hours": 0.0,
+    "required_by_hours": 2.0,
+    "description": "Urgent charge needed for Furnace 2 heat! Requires front-row accessibility."
+  },
+  {
+    "batch_id": "TRK-103",
+    "metal_category": "DRI",
+    "grade": "SPONGE_IRON",
+    "weight_tons": 32.0,
+    "volume_m3": 19.0,
+    "storage_required": "COVERED_SHED",
+    "production_priority": "HIGH",
+    "arrival_timestamp": "2026-09-05T09:15:00Z",
+    "storage_duration_hours": 0.0,
+    "description": "Coal-based sponge iron lumps for the induction furnaces (dry covered shed)"
+  },
+  {
+    "batch_id": "TRK-104",
+    "metal_category": "NON_FERROUS_COPPER",
+    "grade": "CU_BERRY",
+    "weight_tons": 1.5,
+    "volume_m3": 1.0,
+    "storage_required": "COVERED_SHED",
+    "production_priority": "MEDIUM",
+    "arrival_timestamp": "2026-09-05T09:45:00Z",
+    "storage_duration_hours": 0.0,
+    "description": "Copper picked out of a steel load at the gate (quarantine, never charged)"
+  },
+  {
+    "batch_id": "TRK-105",
+    "metal_category": "CAST_IRON",
+    "grade": "CAST_IRON",
+    "weight_tons": 40.0,
+    "volume_m3": 26.0,
+    "storage_required": "OPEN_YARD",
+    "production_priority": "MEDIUM",
+    "arrival_timestamp": "2026-09-05T10:00:00Z",
+    "storage_duration_hours": 0.0,
+    "description": "Industrial cast iron scrap (carbon units; high phosphorus limits its share of the charge)"
+  },
+  {
+    "batch_id": "TRK-106",
+    "metal_category": "FERROUS_CARBON",
+    "grade": "TURNINGS_OILY",
+    "weight_tons": 22.0,
+    "volume_m3": 32.0,
+    "storage_required": "COVERED_SHED",
+    "production_priority": "LOW",
+    "arrival_timestamp": "2026-09-05T10:30:00Z",
+    "storage_duration_hours": 0.0,
+    "description": "Oily machining turnings. Must be kept under covered drainage shed"
+  }
+]

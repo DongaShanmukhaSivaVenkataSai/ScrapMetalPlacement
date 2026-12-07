@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "username": "shanmukh",
+      "display_name": "shanmukh",
+      "role": "admin",
+      "password_hash": "scrypt$16384$8$1$cw5TOmRrtlYqOW1BP9yPtQ==$TBGwvs0q+ruUI3uNJR4nemZbnwKe0gptmxsObryrlVk=",
+      "created_at": "2026-09-27T08:38:37.260675+00:00"
+    }
+  ]
+}

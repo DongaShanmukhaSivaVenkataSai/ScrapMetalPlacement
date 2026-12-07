@@ -1,0 +1,858 @@
+{
+  "bays": [
+    {
+      "bay_id": "BAY-A1",
+      "name": "Bay A-1 (HMS / Melting)",
+      "zone": "Zone A (Steel Scrap)",
+      "storage_type": "OPEN_YARD",
+      "coordinates": [
+        30.0,
+        75.0
+      ],
+      "max_weight_tons": 100.0,
+      "max_volume_m3": 80.0,
+      "allowed_categories": [
+        "FERROUS_CARBON",
+        "FERROUS_ALLOY"
+      ],
+      "allowed_grades": null,
+      "bulk_pile": false,
+      "is_aisle_accessible": true,
+      "max_slots": 3,
+      "slots": [
+        {
+          "slot_index": 0,
+          "batch": {
+            "batch_id": "IN-HMS1-401",
+            "metal_category": "FERROUS_CARBON",
+            "grade": "HMS-1",
+            "weight_tons": 28.0,
+            "volume_m3": 22.0,
+            "storage_required": "OPEN_YARD",
+            "production_priority": "MEDIUM",
+            "arrival_timestamp": "2026-11-22T08:57:33.957Z",
+            "storage_duration_hours": 0.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        },
+        {
+          "slot_index": 1,
+          "batch": {
+            "batch_id": "BATCH-PRE-02",
+            "metal_category": "FERROUS_CARBON",
+            "grade": "HMS-1",
+            "weight_tons": 25.0,
+            "volume_m3": 20.0,
+            "storage_required": "OPEN_YARD",
+            "production_priority": "MEDIUM",
+            "arrival_timestamp": "2026-09-03T10:00:00Z",
+            "storage_duration_hours": 48.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        },
+        {
+          "slot_index": 2,
+          "batch": {
+            "batch_id": "IN-HMS1-401",
+            "metal_category": "FERROUS_CARBON",
+            "grade": "HMS-1",
+            "weight_tons": 28.0,
+            "volume_m3": 22.0,
+            "storage_required": "OPEN_YARD",
+            "production_priority": "MEDIUM",
+            "arrival_timestamp": "2026-11-22T08:57:36.148Z",
+            "storage_duration_hours": 0.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        }
+      ],
+      "is_draining": false
+    },
+    {
+      "bay_id": "BAY-A2",
+      "name": "Bay A-2 (HMS - Aged Reserve)",
+      "zone": "Zone A (Steel Scrap)",
+      "storage_type": "OPEN_YARD",
+      "coordinates": [
+        35.0,
+        85.0
+      ],
+      "max_weight_tons": 120.0,
+      "max_volume_m3": 95.0,
+      "allowed_categories": [
+        "FERROUS_CARBON",
+        "FERROUS_ALLOY"
+      ],
+      "allowed_grades": null,
+      "bulk_pile": false,
+      "is_aisle_accessible": true,
+      "max_slots": 3,
+      "slots": [
+        {
+          "slot_index": 0,
+          "batch": {
+            "batch_id": "IN-HMS1-401",
+            "metal_category": "FERROUS_CARBON",
+            "grade": "HMS-1",
+            "weight_tons": 28.0,
+            "volume_m3": 22.0,
+            "storage_required": "OPEN_YARD",
+            "production_priority": "MEDIUM",
+            "arrival_timestamp": "2026-11-22T08:57:37.036Z",
+            "storage_duration_hours": 0.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        },
+        {
+          "slot_index": 1,
+          "batch": {
+            "batch_id": "IN-HMS1-401",
+            "metal_category": "FERROUS_CARBON",
+            "grade": "HMS-1",
+            "weight_tons": 28.0,
+            "volume_m3": 22.0,
+            "storage_required": "OPEN_YARD",
+            "production_priority": "MEDIUM",
+            "arrival_timestamp": "2026-11-22T08:57:37.280Z",
+            "storage_duration_hours": 0.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        },
+        {
+          "slot_index": 2,
+          "batch": {
+            "batch_id": "BATCH-PRE-01",
+            "metal_category": "FERROUS_CARBON",
+            "grade": "HMS-1",
+            "weight_tons": 35.0,
+            "volume_m3": 28.0,
+            "storage_required": "OPEN_YARD",
+            "production_priority": "HIGH",
+            "arrival_timestamp": "2026-08-29T08:00:00Z",
+            "storage_duration_hours": 168.0,
+            "required_by_hours": null,
+            "is_reserved": true,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        }
+      ],
+      "is_draining": false
+    },
+    {
+      "bay_id": "BAY-A3",
+      "name": "Bay A-3 (Clean Scrap: Punching / End Cut)",
+      "zone": "Zone A (Steel Scrap)",
+      "storage_type": "OPEN_YARD",
+      "coordinates": [
+        75.0,
+        25.0
+      ],
+      "max_weight_tons": 100.0,
+      "max_volume_m3": 80.0,
+      "allowed_categories": [
+        "FERROUS_CARBON",
+        "FERROUS_ALLOY"
+      ],
+      "allowed_grades": null,
+      "bulk_pile": false,
+      "is_aisle_accessible": true,
+      "max_slots": 3,
+      "slots": [
+        {
+          "slot_index": 0,
+          "batch": {
+            "batch_id": "IN-HMS1-401",
+            "metal_category": "FERROUS_CARBON",
+            "grade": "HMS-1",
+            "weight_tons": 28.0,
+            "volume_m3": 22.0,
+            "storage_required": "OPEN_YARD",
+            "production_priority": "MEDIUM",
+            "arrival_timestamp": "2026-11-22T08:57:37.531Z",
+            "storage_duration_hours": 0.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        },
+        {
+          "slot_index": 1,
+          "batch": {
+            "batch_id": "IN-HMS1-401",
+            "metal_category": "FERROUS_CARBON",
+            "grade": "HMS-1",
+            "weight_tons": 28.0,
+            "volume_m3": 22.0,
+            "storage_required": "OPEN_YARD",
+            "production_priority": "MEDIUM",
+            "arrival_timestamp": "2026-11-22T08:57:39.526Z",
+            "storage_duration_hours": 0.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        },
+        {
+          "slot_index": 2,
+          "batch": {
+            "batch_id": "IN-HMS1-401",
+            "metal_category": "FERROUS_CARBON",
+            "grade": "HMS-1",
+            "weight_tons": 28.0,
+            "volume_m3": 22.0,
+            "storage_required": "OPEN_YARD",
+            "production_priority": "MEDIUM",
+            "arrival_timestamp": "2026-11-22T08:57:45.486Z",
+            "storage_duration_hours": 0.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        }
+      ],
+      "is_draining": false
+    },
+    {
+      "bay_id": "BAY-A4",
+      "name": "Bay A-4 (Maintenance Hold)",
+      "zone": "Zone A (Steel Scrap)",
+      "storage_type": "OPEN_YARD",
+      "coordinates": [
+        80.0,
+        35.0
+      ],
+      "max_weight_tons": 80.0,
+      "max_volume_m3": 60.0,
+      "allowed_categories": [
+        "FERROUS_CARBON",
+        "FERROUS_ALLOY"
+      ],
+      "allowed_grades": null,
+      "bulk_pile": false,
+      "is_aisle_accessible": false,
+      "max_slots": 3,
+      "slots": [
+        {
+          "slot_index": 0,
+          "batch": null
+        },
+        {
+          "slot_index": 1,
+          "batch": null
+        },
+        {
+          "slot_index": 2,
+          "batch": null
+        }
+      ],
+      "is_draining": false
+    },
+    {
+      "bay_id": "BAY-B1",
+      "name": "Bay B-1 (Sponge Iron Pile)",
+      "zone": "Zone B (Sponge Iron / DRI)",
+      "storage_type": "COVERED_SHED",
+      "coordinates": [
+        30.0,
+        25.0
+      ],
+      "max_weight_tons": 150.0,
+      "max_volume_m3": 95.0,
+      "allowed_categories": [
+        "DRI"
+      ],
+      "allowed_grades": null,
+      "bulk_pile": true,
+      "is_aisle_accessible": true,
+      "max_slots": 10,
+      "slots": [
+        {
+          "slot_index": 0,
+          "batch": {
+            "batch_id": "BATCH-PRE-03",
+            "metal_category": "DRI",
+            "grade": "SPONGE_IRON",
+            "weight_tons": 40.0,
+            "volume_m3": 24.0,
+            "storage_required": "COVERED_SHED",
+            "production_priority": "HIGH",
+            "arrival_timestamp": "2026-09-05T07:00:00Z",
+            "storage_duration_hours": 2.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        },
+        {
+          "slot_index": 1,
+          "batch": null
+        },
+        {
+          "slot_index": 2,
+          "batch": null
+        },
+        {
+          "slot_index": 3,
+          "batch": null
+        },
+        {
+          "slot_index": 4,
+          "batch": null
+        },
+        {
+          "slot_index": 5,
+          "batch": null
+        },
+        {
+          "slot_index": 6,
+          "batch": null
+        },
+        {
+          "slot_index": 7,
+          "batch": null
+        },
+        {
+          "slot_index": 8,
+          "batch": null
+        },
+        {
+          "slot_index": 9,
+          "batch": null
+        }
+      ],
+      "is_draining": false
+    },
+    {
+      "bay_id": "BAY-B2",
+      "name": "Bay B-2 (Sponge Iron Reserve Pile)",
+      "zone": "Zone B (Sponge Iron / DRI)",
+      "storage_type": "COVERED_SHED",
+      "coordinates": [
+        35.0,
+        35.0
+      ],
+      "max_weight_tons": 150.0,
+      "max_volume_m3": 95.0,
+      "allowed_categories": [
+        "DRI"
+      ],
+      "allowed_grades": null,
+      "bulk_pile": true,
+      "is_aisle_accessible": true,
+      "max_slots": 10,
+      "slots": [
+        {
+          "slot_index": 0,
+          "batch": null
+        },
+        {
+          "slot_index": 1,
+          "batch": null
+        },
+        {
+          "slot_index": 2,
+          "batch": null
+        },
+        {
+          "slot_index": 3,
+          "batch": null
+        },
+        {
+          "slot_index": 4,
+          "batch": null
+        },
+        {
+          "slot_index": 5,
+          "batch": null
+        },
+        {
+          "slot_index": 6,
+          "batch": null
+        },
+        {
+          "slot_index": 7,
+          "batch": null
+        },
+        {
+          "slot_index": 8,
+          "batch": null
+        },
+        {
+          "slot_index": 9,
+          "batch": null
+        }
+      ],
+      "is_draining": false
+    },
+    {
+      "bay_id": "BAY-C1",
+      "name": "Bay C-1 (Copper Quarantine)",
+      "zone": "Zone C (Quarantine)",
+      "storage_type": "COVERED_SHED",
+      "coordinates": [
+        50.0,
+        50.0
+      ],
+      "max_weight_tons": 50.0,
+      "max_volume_m3": 35.0,
+      "allowed_categories": [
+        "NON_FERROUS_COPPER"
+      ],
+      "allowed_grades": null,
+      "bulk_pile": false,
+      "is_aisle_accessible": true,
+      "max_slots": 3,
+      "slots": [
+        {
+          "slot_index": 0,
+          "batch": {
+            "batch_id": "BATCH-PRE-04",
+            "metal_category": "NON_FERROUS_COPPER",
+            "grade": "CU_BERRY",
+            "weight_tons": 2.0,
+            "volume_m3": 1.5,
+            "storage_required": "COVERED_SHED",
+            "production_priority": "LOW",
+            "arrival_timestamp": "2026-09-01T14:00:00Z",
+            "storage_duration_hours": 90.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        },
+        {
+          "slot_index": 1,
+          "batch": {
+            "batch_id": "IN-CU-112",
+            "metal_category": "NON_FERROUS_COPPER",
+            "grade": "CU_BERRY",
+            "weight_tons": 1.5,
+            "volume_m3": 1.0,
+            "storage_required": "COVERED_SHED",
+            "production_priority": "LOW",
+            "arrival_timestamp": "2026-11-22T16:26:17.495Z",
+            "storage_duration_hours": 0.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        },
+        {
+          "slot_index": 2,
+          "batch": {
+            "batch_id": "IN-CU-112",
+            "metal_category": "NON_FERROUS_COPPER",
+            "grade": "CU_BERRY",
+            "weight_tons": 1.5,
+            "volume_m3": 1.0,
+            "storage_required": "COVERED_SHED",
+            "production_priority": "LOW",
+            "arrival_timestamp": "2026-11-22T16:26:26.267Z",
+            "storage_duration_hours": 0.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        }
+      ],
+      "is_draining": false
+    },
+    {
+      "bay_id": "BAY-C3",
+      "name": "Bay C-3 (Stainless Quarantine)",
+      "zone": "Zone C (Quarantine)",
+      "storage_type": "COVERED_SHED",
+      "coordinates": [
+        50.0,
+        40.0
+      ],
+      "max_weight_tons": 40.0,
+      "max_volume_m3": 30.0,
+      "allowed_categories": [
+        "STAINLESS_STEEL"
+      ],
+      "allowed_grades": null,
+      "bulk_pile": false,
+      "is_aisle_accessible": true,
+      "max_slots": 3,
+      "slots": [
+        {
+          "slot_index": 0,
+          "batch": null
+        },
+        {
+          "slot_index": 1,
+          "batch": null
+        },
+        {
+          "slot_index": 2,
+          "batch": null
+        }
+      ],
+      "is_draining": false
+    },
+    {
+      "bay_id": "BAY-C2",
+      "name": "Bay C-2 (Aluminium Quarantine)",
+      "zone": "Zone C (Quarantine)",
+      "storage_type": "OPEN_YARD",
+      "coordinates": [
+        55.0,
+        60.0
+      ],
+      "max_weight_tons": 50.0,
+      "max_volume_m3": 50.0,
+      "allowed_categories": [
+        "NON_FERROUS_ALU"
+      ],
+      "allowed_grades": null,
+      "bulk_pile": false,
+      "is_aisle_accessible": true,
+      "max_slots": 3,
+      "slots": [
+        {
+          "slot_index": 0,
+          "batch": null
+        },
+        {
+          "slot_index": 1,
+          "batch": null
+        },
+        {
+          "slot_index": 2,
+          "batch": null
+        }
+      ],
+      "is_draining": false
+    },
+    {
+      "bay_id": "BAY-D1",
+      "name": "Bay D-1 (Cast Iron / Pig Iron)",
+      "zone": "Zone D (Cast & Pig Iron)",
+      "storage_type": "OPEN_YARD",
+      "coordinates": [
+        75.0,
+        75.0
+      ],
+      "max_weight_tons": 120.0,
+      "max_volume_m3": 80.0,
+      "allowed_categories": [
+        "CAST_IRON",
+        "FERROUS_CARBON"
+      ],
+      "allowed_grades": null,
+      "bulk_pile": false,
+      "is_aisle_accessible": true,
+      "max_slots": 3,
+      "slots": [
+        {
+          "slot_index": 0,
+          "batch": {
+            "batch_id": "IN-HMS1-401",
+            "metal_category": "FERROUS_CARBON",
+            "grade": "HMS-1",
+            "weight_tons": 28.0,
+            "volume_m3": 22.0,
+            "storage_required": "OPEN_YARD",
+            "production_priority": "MEDIUM",
+            "arrival_timestamp": "2026-11-22T08:57:46.247Z",
+            "storage_duration_hours": 0.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        },
+        {
+          "slot_index": 1,
+          "batch": {
+            "batch_id": "IN-HMS1-401",
+            "metal_category": "FERROUS_CARBON",
+            "grade": "HMS-1",
+            "weight_tons": 28.0,
+            "volume_m3": 22.0,
+            "storage_required": "OPEN_YARD",
+            "production_priority": "MEDIUM",
+            "arrival_timestamp": "2026-11-22T08:57:47.034Z",
+            "storage_duration_hours": 0.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        },
+        {
+          "slot_index": 2,
+          "batch": {
+            "batch_id": "IN-HMS1-401",
+            "metal_category": "FERROUS_CARBON",
+            "grade": "HMS-1",
+            "weight_tons": 28.0,
+            "volume_m3": 22.0,
+            "storage_required": "OPEN_YARD",
+            "production_priority": "MEDIUM",
+            "arrival_timestamp": "2026-11-22T08:57:47.237Z",
+            "storage_duration_hours": 0.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        }
+      ],
+      "is_draining": false
+    },
+    {
+      "bay_id": "BAY-D2",
+      "name": "Bay D-2 (Covered Turnings Shed)",
+      "zone": "Zone D (Cast & Pig Iron)",
+      "storage_type": "COVERED_SHED",
+      "coordinates": [
+        70.0,
+        85.0
+      ],
+      "max_weight_tons": 70.0,
+      "max_volume_m3": 60.0,
+      "allowed_categories": [
+        "FERROUS_CARBON",
+        "CAST_IRON"
+      ],
+      "allowed_grades": null,
+      "bulk_pile": false,
+      "is_aisle_accessible": true,
+      "max_slots": 3,
+      "slots": [
+        {
+          "slot_index": 0,
+          "batch": {
+            "batch_id": "IN-HMS1-401",
+            "metal_category": "FERROUS_CARBON",
+            "grade": "HMS-1",
+            "weight_tons": 28.0,
+            "volume_m3": 22.0,
+            "storage_required": "OPEN_YARD",
+            "production_priority": "MEDIUM",
+            "arrival_timestamp": "2026-11-22T08:57:47.446Z",
+            "storage_duration_hours": 0.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        },
+        {
+          "slot_index": 1,
+          "batch": {
+            "batch_id": "IN-HMS1-401",
+            "metal_category": "FERROUS_CARBON",
+            "grade": "HMS-1",
+            "weight_tons": 28.0,
+            "volume_m3": 22.0,
+            "storage_required": "OPEN_YARD",
+            "production_priority": "MEDIUM",
+            "arrival_timestamp": "2026-11-22T08:57:47.636Z",
+            "storage_duration_hours": 0.0,
+            "required_by_hours": null,
+            "is_reserved": false,
+            "grade_confidence": null,
+            "estimated_chemistry": null,
+            "estimated_yield": null,
+            "chemistry_source": null
+          }
+        },
+        {
+          "slot_index": 2,
+          "batch": null
+        }
+      ],
+      "is_draining": false
+    }
+  ],
+  "furnaces": [
+    {
+      "furnace_id": "F1",
+      "name": "IF-1 (25 t, Fe500D billets)",
+      "coordinates": [
+        25.0,
+        15.0
+      ],
+      "active_status": "OPERATIONAL"
+    },
+    {
+      "furnace_id": "F2",
+      "name": "IF-2 (25 t, Fe500D billets)",
+      "coordinates": [
+        25.0,
+        85.0
+      ],
+      "active_status": "OPERATIONAL"
+    },
+    {
+      "furnace_id": "F3",
+      "name": "IF-3 (30 t, Fe550D billets)",
+      "coordinates": [
+        85.0,
+        15.0
+      ],
+      "active_status": "CHARGING"
+    },
+    {
+      "furnace_id": "F4",
+      "name": "IF-4 (30 t, Fe550D billets)",
+      "coordinates": [
+        85.0,
+        85.0
+      ],
+      "active_status": "OPERATIONAL"
+    }
+  ],
+  "inbound_gate": [
+    0.0,
+    50.0
+  ],
+  "demand_profile": {
+    "demands": {
+      "PUNCHING": {
+        "F1": "MEDIUM",
+        "F2": "MEDIUM",
+        "F3": "HIGH",
+        "F4": "HIGH"
+      },
+      "END_CUT": {
+        "F1": "MEDIUM",
+        "F2": "MEDIUM",
+        "F3": "MEDIUM",
+        "F4": "MEDIUM"
+      },
+      "STRUCTURE": {
+        "F1": "HIGH",
+        "F2": "HIGH",
+        "F3": "HIGH",
+        "F4": "HIGH"
+      },
+      "MELTING": {
+        "F1": "HIGH",
+        "F2": "HIGH",
+        "F3": "MEDIUM",
+        "F4": "MEDIUM"
+      },
+      "HMS-1": {
+        "F1": "LOW",
+        "F2": "HIGH",
+        "F3": "HIGH",
+        "F4": "MEDIUM"
+      },
+      "HMS-2": {
+        "F1": "HIGH",
+        "F2": "HIGH",
+        "F3": "MEDIUM",
+        "F4": "MEDIUM"
+      },
+      "LIGHT_MIXED": {
+        "F1": "LOW",
+        "F2": "LOW",
+        "F3": "NONE",
+        "F4": "NONE"
+      },
+      "TURNINGS_OILY": {
+        "F1": "LOW",
+        "F2": "HIGH",
+        "F3": "HIGH",
+        "F4": "MEDIUM"
+      },
+      "CAST_IRON": {
+        "F1": "LOW",
+        "F2": "LOW",
+        "F3": "LOW",
+        "F4": "LOW"
+      },
+      "PIG_IRON": {
+        "F1": "LOW",
+        "F2": "LOW",
+        "F3": "LOW",
+        "F4": "LOW"
+      },
+      "SPONGE_IRON": {
+        "F1": "HIGH",
+        "F2": "HIGH",
+        "F3": "HIGH",
+        "F4": "HIGH"
+      },
+      "SS-304": {
+        "F1": "NONE",
+        "F2": "NONE",
+        "F3": "NONE",
+        "F4": "NONE"
+      },
+      "CU_BERRY": {
+        "F1": "LOW",
+        "F2": "HIGH",
+        "F3": "HIGH",
+        "F4": "MEDIUM"
+      },
+      "AL_EXTRUSION": {
+        "F1": "NONE",
+        "F2": "NONE",
+        "F3": "NONE",
+        "F4": "NONE"
+      }
+    }
+  }
+}

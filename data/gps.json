@@ -1,0 +1,17 @@
+{
+  "token": "XlT4zX_AYmPFD43LhHvH9g",
+  "calibration": {
+    "origin_lat": 21.2452973,
+    "origin_lon": 81.3218776,
+    "origin_yard": [
+      50.0,
+      50.0
+    ],
+    "rotation_deg": 90.0,
+    "scale": 4.0
+  },
+  "enabled": {
+    "CRANE-1": true,
+    "CRANE-2": true
+  }
+}

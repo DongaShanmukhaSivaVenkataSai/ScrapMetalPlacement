@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scrap Yard Optimization &amp; Discrete Event Simulation</title>
+  <meta name="description" content="Intelligent scrap metal warehouse placement optimization and discrete event simulation for induction-furnace steel melt shops.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+  <!-- Top App Navigation -->
+  <header class="app-header">
+    <div class="brand-section">
+      <span class="brand-title">Yard Operations</span>
+      <span class="brand-subtitle">Scrap placement, crane lifts and furnace charging</span>
+    </div>
+
+    <div class="header-actions">
+      <!-- Manual Override Toggle -->
+      <div class="mode-toggle-group" title="Enable to click any eligible bay directly and bypass automatic placement recommendation">
+        <span class="toggle-label">Manual Mode</span>
+        <label class="switch-toggle">
+          <input type="checkbox" id="toggle-manual-mode">
+          <span class="slider-round"></span>
+        </label>
+      </div>
+
+      <!-- GPS Mode Toggle -->
+      <div class="mode-toggle-group" title="Off: cranes move as simulated (normal mode). On: cranes follow the GPS devices mounted on them.">
+        <span class="toggle-label">GPS Mode</span>
+        <label class="switch-toggle">
+          <input type="checkbox" id="toggle-gps-mode">
+          <span class="slider-round"></span>
+        </label>
+      </div>
+
+      <button id="btn-clear-yard" class="btn btn-secondary" title="Clears all inventory to start fresh with 100% empty bays">
+        Clear yard
+      </button>
+      <button id="btn-reset-yard" class="btn btn-secondary" title="Loads standard benchmark reference inventory">
+        Load benchmark stock
+      </button>
+      <button id="btn-run-simulation" class="btn btn-primary" title="Launch Discrete Event Simulation (DES)">
+        Run simulation
+      </button>
+
+      <!-- Signed-in User Menu -->
+      <div class="user-menu" id="user-menu">
+        <button id="btn-user-menu" class="user-chip" aria-haspopup="true" aria-expanded="false">
+          <span class="user-avatar" id="user-avatar">?</span>
+          <span class="user-name" id="user-name">&hellip;</span>
+          <span class="role-badge" id="user-role"></span>
+        </button>
+        <div class="user-dropdown" id="user-dropdown" hidden>
+          <button class="user-dropdown-item" id="menu-manage-users" hidden>Manage users</button>
+          <button class="user-dropdown-item" id="menu-change-password">Change password</button>
+          <div class="user-dropdown-sep"></div>
+          <button class="user-dropdown-item danger" id="menu-sign-out">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Grid Workspace -->
+  <main class="main-container">
+    
+    <!-- Left Control Sidebar -->
+    <aside class="control-sidebar">
+      
+      <!-- Preset Shipments -->
+      <section class="panel-section">
+        <div class="panel-header">
+          <h2 class="panel-title">Sample loads</h2>
+          <span class="panel-subtitle">Click to fill the form</span>
+        </div>
+        <div class="preset-grid" id="presets-container">
+          <button class="preset-btn active" id="preset-hms1-std" data-preset="hms1_standard">
+            <div class="preset-header">
+              <span class="preset-title">HMS-1 Standard</span>
+              <span class="preset-meta">28.0t</span>
+            </div>
+            <span class="preset-desc">Carbon Scrap • F2/F3 Target</span>
+          </button>
+          <button class="preset-btn" id="preset-hms1-urg" data-preset="hms1_urgent">
+            <div class="preset-header">
+              <span class="preset-title">Urgent HMS-1</span>
+              <span class="preset-meta urgent">30.0t</span>
+            </div>
+            <span class="preset-desc">Priority Melt • Front Slot</span>
+          </button>
+          <button class="preset-btn" id="preset-sponge-iron" data-preset="sponge_iron">
+            <div class="preset-header">
+              <span class="preset-title">Sponge Iron (DRI)</span>
+              <span class="preset-meta">32.0t</span>
+            </div>
+            <span class="preset-desc">Main iron unit • Dry shed</span>
+          </button>
+          <button class="preset-btn" id="preset-punching" data-preset="punching">
+            <div class="preset-header">
+              <span class="preset-title">Punching</span>
+              <span class="preset-meta">18.0t</span>
+            </div>
+            <span class="preset-desc">Clean scrap • Dilutes P/Cu</span>
+          </button>
+          <button class="preset-btn" id="preset-cast-iron" data-preset="cast_iron_heavy">
+            <div class="preset-header">
+              <span class="preset-title">Cast Iron</span>
+              <span class="preset-meta">25.0t</span>
+            </div>
+            <span class="preset-desc">Carbon units • High P</span>
+          </button>
+          <button class="preset-btn" id="preset-copper" data-preset="copper_wire">
+            <div class="preset-header">
+              <span class="preset-title">Copper Pick-out</span>
+              <span class="preset-meta">1.5t</span>
+            </div>
+            <span class="preset-desc">Quarantine • Never charged</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Scrap Batch Specifications Form -->
+      <section class="panel-section">
+        <div class="panel-header">
+          <h2 class="panel-title">Truck manifest</h2>
+          <span class="panel-subtitle">What the truck carries</span>
+        </div>
+        <form id="scrap-input-form">
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="input-batch-id">Batch Identifier</label>
+              <input type="text" id="input-batch-id" value="IN-HMS1-401" required>
+            </div>
+            <div class="form-group flex-1">
+              <label for="select-category">Metal Category</label>
+              <select id="select-category">
+                <option value="FERROUS_CARBON" selected>Steel Scrap (MS)</option>
+                <option value="DRI">Sponge Iron / DRI</option>
+                <option value="CAST_IRON">Cast / Pig Iron</option>
+                <option value="FERROUS_ALLOY">Ferrous Alloy</option>
+                <option value="STAINLESS_STEEL">Stainless (quarantine)</option>
+                <option value="NON_FERROUS_COPPER">Copper (quarantine)</option>
+                <option value="NON_FERROUS_ALU">Aluminium (quarantine)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="input-grade">Specific Grade</label>
+              <input type="text" id="input-grade" value="HMS-1" list="grade-options" required>
+              <datalist id="grade-options">
+                <option value="HMS-1"><option value="HMS-2"><option value="MELTING"><option value="PUNCHING">
+                <option value="END_CUT"><option value="STRUCTURE"><option value="LIGHT_MIXED"><option value="TURNINGS_OILY">
+                <option value="SPONGE_IRON"><option value="CAST_IRON"><option value="PIG_IRON">
+                <option value="SS-304"><option value="CU_BERRY"><option value="AL_EXTRUSION">
+              </datalist>
+            </div>
+            <div class="form-group flex-1">
+              <label for="select-storage">Storage Requirement</label>
+              <select id="select-storage">
+                <option value="OPEN_YARD" selected>Open Yard</option>
+                <option value="COVERED_SHED">Covered Shed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="input-weight">Weight (Tons)</label>
+              <input type="number" id="input-weight" value="28" min="0.1" step="any" required>
+            </div>
+            <div class="form-group flex-1">
+              <label for="input-volume">Volume (m³)</label>
+              <input type="number" id="input-volume" value="22" min="0.1" step="any" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label>Production Urgency</label>
+              <div class="radio-pill-group" id="priority-selector">
+                <button type="button" class="radio-pill" data-priority="LOW">Low</button>
+                <button type="button" class="radio-pill active" data-priority="MEDIUM">Med</button>
+                <button type="button" class="radio-pill" data-priority="HIGH">High</button>
+                <button type="button" class="radio-pill" data-priority="URGENT">Urg</button>
+              </div>
+              <input type="hidden" id="input-priority" value="MEDIUM">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="input-req-hours">Required by (Hours, Optional)</label>
+              <input type="number" id="input-req-hours" placeholder="e.g. 4" min="0.5" step="any">
+            </div>
+            <div class="form-group flex-1">
+              <label for="input-age-hours">Storage Age (Hours)</label>
+              <input type="number" id="input-age-hours" value="0" min="0" step="any">
+            </div>
+          </div>
+
+          <!-- Dynamic Furnace Demand Inputs -->
+          <div class="form-divider">
+            <span>How much each furnace needs this grade</span>
+          </div>
+
+          <div class="furnace-demands-grid">
+            <div class="demand-control">
+              <span class="furnace-label">F1 (25t Steel)</span>
+              <select id="demand-f1" class="select-demand">
+                <option value="NONE">None</option>
+                <option value="LOW" selected>Low</option>
+                <option value="MEDIUM">Med</option>
+                <option value="HIGH">High</option>
+              </select>
+            </div>
+            <div class="demand-control">
+              <span class="furnace-label">F2 (25t Steel)</span>
+              <select id="demand-f2" class="select-demand">
+                <option value="NONE">None</option>
+                <option value="LOW">Low</option>
+                <option value="MEDIUM">Med</option>
+                <option value="HIGH" selected>High</option>
+              </select>
+            </div>
+            <div class="demand-control">
+              <span class="furnace-label">F3 (30t Steel)</span>
+              <select id="demand-f3" class="select-demand">
+                <option value="NONE">None</option>
+                <option value="LOW">Low</option>
+                <option value="MEDIUM">Med</option>
+                <option value="HIGH" selected>High</option>
+              </select>
+            </div>
+            <div class="demand-control">
+              <span class="furnace-label">F4 (30t Steel)</span>
+              <select id="demand-f4" class="select-demand">
+                <option value="NONE">None</option>
+                <option value="LOW">Low</option>
+                <option value="MEDIUM" selected>Med</option>
+                <option value="HIGH">High</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-full btn-evaluate" id="btn-evaluate">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Evaluate Placement
+          </button>
+        </form>
+      </section>
+
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="content-area">
+
+      <!-- Yard KPI Stats Banner -->
+      <section class="stats-banner" aria-label="Yard summary">
+        <div class="stat stat-lead">
+          <span class="stat-label">Yard utilisation</span>
+          <span class="stat-value" id="metric-yard-capacity">--%</span>
+          <span class="stat-subtext" id="metric-stored-tons">-- t stored</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Lots in yard</span>
+          <span class="stat-value" id="metric-stored-batches">--</span>
+          <span class="stat-subtext" id="metric-bay-count">across 11 bays</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Aged lots</span>
+          <span class="stat-value" id="metric-aged-lots">--</span>
+          <span class="stat-subtext">older than 48 h, or reserved</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Furnaces</span>
+          <span class="stat-value">4</span>
+          <span class="stat-subtext">steel, 5&ndash;8 heats a day each</span>
+        </div>
+      </section>
+
+      <!-- 2D Spatial Yard Schematic Arena -->
+      <section class="yard-arena-card">
+        <div class="arena-header">
+          <div>
+            <h2 class="arena-title">Storage bays</h2>
+            <p class="arena-subtitle">11 bays in 4 zones, laid out as they sit between the four furnaces. The recommended bay for the current load is outlined in orange.</p>
+          </div>
+          <dl class="zone-key" aria-label="Zones">
+            <div><dt>A</dt><dd>Steel scrap</dd></div>
+            <div><dt>B</dt><dd>Sponge iron</dd></div>
+            <div><dt>C</dt><dd>Quarantine</dd></div>
+            <div><dt>D</dt><dd>Cast &amp; pig iron</dd></div>
+          </dl>
+        </div>
+
+        <div id="manual-mode-banner" class="manual-banner" style="display: none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span><strong>Manual Mode Active:</strong> Click any eligible bay card below to directly commit placement for the current manifest.</span>
+        </div>
+
+        <!-- The Yard Spatial Grid Arena -->
+        <div class="yard-arena" id="yard-arena">
+          
+          <!-- Inbound Gate Marker -->
+          <div class="gate-marker" id="gate-marker">
+            <span class="gate-label">Inbound Gate</span>
+            <span class="gate-coords">0m, 50m</span>
+          </div>
+
+          <!-- Furnace 1: Top-Left (25, 15) -->
+          <div class="furnace-station top-left" id="furnace-f1">
+            <div class="furnace-badge">F1</div>
+            <div class="furnace-name">Induction Furnace 1</div>
+            <div class="furnace-spec">25 t • Steel billets (Fe500D)</div>
+            <div class="furnace-coords">25m, 15m</div>
+            <div class="furnace-demand-badge" id="badge-demand-f1">Demand: Low</div>
+          </div>
+
+          <!-- Furnace 2: Bottom-Left (25, 85) -->
+          <div class="furnace-station bottom-left" id="furnace-f2">
+            <div class="furnace-badge">F2</div>
+            <div class="furnace-name">Induction Furnace 2</div>
+            <div class="furnace-spec">25 t • Steel billets (Fe500D)</div>
+            <div class="furnace-coords">25m, 85m</div>
+            <div class="furnace-demand-badge" id="badge-demand-f2">Demand: High</div>
+          </div>
+
+          <!-- Central Storage Bays Grid (11 Bays) -->
+          <div class="bays-grid" id="bays-grid-container">
+            <!-- Dynamically populated by app.js -->
+          </div>
+
+          <!-- Furnace 3: Top-Right (85, 15) -->
+          <div class="furnace-station top-right" id="furnace-f3">
+            <div class="furnace-badge">F3</div>
+            <div class="furnace-name">Induction Furnace 3</div>
+            <div class="furnace-spec">30 t • Steel billets (Fe550D)</div>
+            <div class="furnace-coords">85m, 15m</div>
+            <div class="furnace-demand-badge" id="badge-demand-f3">Demand: High</div>
+          </div>
+
+          <!-- Furnace 4: Bottom-Right (85, 85) -->
+          <div class="furnace-station bottom-right" id="furnace-f4">
+            <div class="furnace-badge">F4</div>
+            <div class="furnace-name">Induction Furnace 4</div>
+            <div class="furnace-spec">30 t • Steel billets (Fe550D)</div>
+            <div class="furnace-coords">85m, 85m</div>
+            <div class="furnace-demand-badge" id="badge-demand-f4">Demand: Med</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Optimal Recommendation Decision Receipt Section -->
+      <section class="results-section" id="results-panel">
+        <div class="recommendation-hero-card" id="rec-hero-card">
+          <div class="rec-header">
+            <div>
+              <div class="rec-rank-tag" id="rec-rank-tag">Optimal Location</div>
+              <div class="rec-bay-name" id="rec-bay-name">Bay A-1 (Heavy Ferrous)</div>
+              <div class="rec-zone-label" id="rec-zone-label">Zone A (Heavy Ferrous) &bull; Coordinates: 30m, 75m</div>
+            </div>
+            <div class="score-badge">
+              <span class="score-value" id="rec-score-value">--</span>
+              <span class="score-label">Composite Score</span>
+            </div>
+          </div>
+
+          <!-- 5-Factor Score Matrix -->
+          <div class="score-factors-list">
+            <div class="score-factor-item">
+              <div class="factor-header">
+                <span class="score-factor-name">Grade Consolidation (Fill-First)</span>
+                <span class="factor-weight">w = 0.25</span>
+              </div>
+              <div class="score-factor-bar-bg">
+                <div class="score-factor-bar-fill" id="bar-consol" style="width: 0%;"></div>
+              </div>
+              <span class="score-factor-num" id="val-consol">--</span>
+            </div>
+
+            <div class="score-factor-item">
+              <div class="factor-header">
+                <span class="score-factor-name">Furnace Demand / Proximity</span>
+                <span class="factor-weight">w = 0.25</span>
+              </div>
+              <div class="score-factor-bar-bg">
+                <div class="score-factor-bar-fill" id="bar-demand" style="width: 0%;"></div>
+              </div>
+              <span class="score-factor-num" id="val-demand">--</span>
+            </div>
+
+            <div class="score-factor-item">
+              <div class="factor-header">
+                <span class="score-factor-name">Retrieval Accessibility</span>
+                <span class="factor-weight">w = 0.20</span>
+              </div>
+              <div class="score-factor-bar-bg">
+                <div class="score-factor-bar-fill" id="bar-retrieval" style="width: 0%;"></div>
+              </div>
+              <span class="score-factor-num" id="val-retrieval">--</span>
+            </div>
+
+            <div class="score-factor-item">
+              <div class="factor-header">
+                <span class="score-factor-name">Space Utilization</span>
+                <span class="factor-weight">w = 0.15</span>
+              </div>
+              <div class="score-factor-bar-bg">
+                <div class="score-factor-bar-fill" id="bar-util" style="width: 0%;"></div>
+              </div>
+              <span class="score-factor-num" id="val-util">--</span>
+            </div>
+
+            <div class="score-factor-item">
+              <div class="factor-header">
+                <span class="score-factor-name">FIFO &amp; Aging Protection</span>
+                <span class="factor-weight">w = 0.15</span>
+              </div>
+              <div class="score-factor-bar-bg">
+                <div class="score-factor-bar-fill" id="bar-fifo" style="width: 0%;"></div>
+              </div>
+              <span class="score-factor-num" id="val-fifo">--</span>
+            </div>
+          </div>
+
+          <!-- Plain-Language Engineering Rationale -->
+          <div class="rec-explanation-box" id="rec-explanation-text">
+            Pick a preset or enter a truck manifest, then evaluate to see the recommended bay and how each factor scored.
+          </div>
+
+          <button id="btn-commit-placement" class="btn btn-commit">
+            Commit Scrap Placement
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           HEAT SCHEDULE: recipe per heat, crane lifts and the charge-to-tap timeline
+           ========================================================================= -->
+      <section class="simulation-section" id="schedule-panel">
+        <div class="sim-header">
+          <div class="sim-header-left">
+            <div class="sim-badge">Heat schedule</div>
+            <div>
+              <h2 class="sim-title">Furnace heats and charge chemistry</h2>
+              <p class="sim-subtitle">For each heat: the cheapest scrap mix that stays in spec, the crane lifts that bring it (oldest stock first), and when the furnace charges, melts, refines and taps.</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="schedule-controls" id="schedule-form" novalidate>
+          <label>Horizon
+            <select id="sched-horizon">
+              <option value="8">8 h</option>
+              <option value="12">12 h</option>
+              <option value="24" selected>24 h</option>
+            </select>
+          </label>
+          <label>F1 heats/day<input id="sched-F1" type="number" min="1" max="16" value="6"></label>
+          <label>F2 heats/day<input id="sched-F2" type="number" min="1" max="16" value="6"></label>
+          <label>F3 heats/day<input id="sched-F3" type="number" min="1" max="16" value="5"></label>
+          <label>F4 heats/day<input id="sched-F4" type="number" min="1" max="16" value="5"></label>
+          <label title="Greedy: each heat takes the cheapest in-spec charge left. Whole day: one optimisation shares the day's stock across all furnaces (slightly cheaper, but needs outside material earlier).">Planner
+            <select id="sched-mode">
+              <option value="greedy" selected>Heat by heat</option>
+              <option value="day_optimal">Whole day</option>
+            </select>
+          </label>
+          <label title="Aim this far inside every chemistry limit to absorb scrap variation. More margin = fewer off-spec heats but a dearer charge (about Rs 110 per liquid t per 1%).">Safety margin %<input id="sched-margin" type="number" min="0" max="20" step="0.5" value="5"></label>
+          <div class="schedule-actions">
+            <button type="submit" class="btn btn-primary">Generate plan</button>
+            <button type="button" class="btn btn-secondary" id="btn-sched-run" title="Run this heat plan in the discrete event simulation">Run in simulation</button>
+          </div>
+        </form>
+
+        <div class="schedule-kpis" id="schedule-kpis"></div>
+
+        <div class="gantt-card">
+          <div class="gantt-scroll">
+            <div class="gantt" id="schedule-gantt">
+              <div class="empty-queue-msg">Generate a plan to see each furnace's heats on the timeline.</div>
+            </div>
+          </div>
+          <div class="yard-map-legend gantt-legend">
+            <span><i class="lg ph-CHARGING"></i>Charging (crane lifts)</span>
+            <span><i class="lg ph-MELTING"></i>Melting</span>
+            <span><i class="lg ph-REFINING"></i>Refining</span>
+            <span><i class="lg ph-TAPPING"></i>Tapping</span>
+            <span><i class="lg lg-short"></i>Scrap shortfall</span>
+          </div>
+        </div>
+
+        <div class="schedule-detail-grid">
+          <div class="sim-queue-card" id="heat-detail">
+            <div class="empty-queue-msg">Click a heat on the timeline to see its recipe, chemistry and crane lifts.</div>
+          </div>
+          <div class="sim-queue-card">
+            <div class="queue-card-header">
+              <div class="queue-title-group"><span class="queue-title">Scrap to buy</span></div>
+              <span class="queue-sub">What the yard can't supply, and when it's needed</span>
+            </div>
+            <div id="schedule-shortfalls"><span class="muted-note">No plan yet.</span></div>
+            <div class="pending-subcard-title schedule-notes-title">Warnings &amp; assumptions</div>
+            <ul class="schedule-notes" id="schedule-notes"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           DISCRETE EVENT SIMULATION (DES) WORKSPACE
+           Sequence: Time Stamp -> Action/Event:
+             [Truck Arrived] -> [Metal Detected] -> [Optimal Placement]
+             -> [Cranes Given Instruction] -> [Moved the Scrap]
+           Queues: Queued Trucks & Queued Materials
+           ========================================================================= -->
+
+      <section class="simulation-section" id="simulation-panel">
+        
+        <!-- Header with Virtual Clock and Telemetry -->
+        <div class="sim-header">
+          <div class="sim-header-left">
+            <div class="sim-badge">Simulation</div>
+            <div>
+              <h2 class="sim-title">A plant day, event by event</h2>
+              <p class="sim-subtitle">Trucks arrive, each load is placed, cranes lift it and the furnaces charge, melt and tap. Runs on a copy of the yard, so the real inventory never changes.</p>
+            </div>
+          </div>
+          <div class="sim-clock-card">
+            <div class="sim-clock-label">Simulation time</div>
+            <div class="sim-clock-val" id="sim-clock-display">00:00:00</div>
+            <div class="sim-wall-time" id="sim-wall-time">06:00 UTC</div>
+          </div>
+        </div>
+
+        <!-- 5-Stage Visual Event Pipeline Stepper -->
+        <div class="active-pipeline-card" id="active-pipeline-card">
+          <div class="pipeline-header">
+            <div class="pipeline-title-group">
+              <span class="pipeline-tag">Current truck</span>
+              <span class="pipeline-active-truck" id="pipeline-active-truck">Truck Manifest: Ready</span>
+            </div>
+            <div class="pipeline-desc" id="pipeline-status-text">Click "Start Simulation" to queue inbound shipments and run events.</div>
+          </div>
+          
+          <div class="pipeline-stepper" id="pipeline-stepper">
+            <div class="step-node" id="step-node-1" data-step="1">
+              <div class="step-circle">1</div>
+              <div class="step-info">
+                <span class="step-name">Truck Arrived</span>
+                <span class="step-sub">Inbound Gate</span>
+              </div>
+            </div>
+            <div class="step-arrow">&rarr;</div>
+            <div class="step-node" id="step-node-2" data-step="2">
+              <div class="step-circle">2</div>
+              <div class="step-info">
+                <span class="step-name">Metal Detected</span>
+                <span class="step-sub">AI &amp; Spectrometer</span>
+              </div>
+            </div>
+            <div class="step-arrow">&rarr;</div>
+            <div class="step-node" id="step-node-3" data-step="3">
+              <div class="step-circle">3</div>
+              <div class="step-info">
+                <span class="step-name">Optimal Placement</span>
+                <span class="step-sub">Bay &amp; Slot Solver</span>
+              </div>
+            </div>
+            <div class="step-arrow">&rarr;</div>
+            <div class="step-node" id="step-node-4" data-step="4">
+              <div class="step-circle">4</div>
+              <div class="step-info">
+                <span class="step-name">Cranes Instructed</span>
+                <span class="step-sub">Overhead Dispatch</span>
+              </div>
+            </div>
+            <div class="step-arrow">&rarr;</div>
+            <div class="step-node" id="step-node-5" data-step="5">
+              <div class="step-circle">5</div>
+              <div class="step-info">
+                <span class="step-name">Moved the Scrap</span>
+                <span class="step-sub">Safe Bay Placement</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulation Playback Toolbar -->
+        <div class="sim-toolbar">
+          <div class="sim-controls-left">
+            <button id="btn-sim-start" class="btn btn-primary" title="Queue standard truck fleet and start DES">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              Start Simulation
+            </button>
+            <button id="btn-sim-step" class="btn btn-secondary" title="Execute next event in the priority queue">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+              Step Next Event
+            </button>
+            <button id="btn-sim-autoplay" class="btn btn-secondary" title="Run continuous animated simulation">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 4 18 12 6 20 6 4"></polygon>
+              </svg>
+              <span id="btn-autoplay-label">Auto-Play</span>
+            </button>
+            <button id="btn-sim-reset" class="btn btn-secondary" title="Reset simulation and clear queues">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              Reset
+            </button>
+            <label class="sim-heat-toggle" title="Drive the furnaces from the Problem 3 heat scheduler (recipes, multi-lift charging, melt/refine/tap)">
+              <input type="checkbox" id="sim-use-heats" checked>
+              <span>Furnace heat schedule</span>
+              <select id="sim-heat-hours" aria-label="Heat schedule horizon">
+                <option value="4">4 h</option>
+                <option value="8">8 h</option>
+                <option value="24" selected>24 h</option>
+              </select>
+            </label>
+            <label class="sim-heat-toggle" title="Plant day: a seeded day of trucks in a realistic mix plus opening stock. Demo: 5 fixed trucks to walk through the pipeline.">
+              <span>Scenario</span>
+              <select id="sim-scenario" aria-label="Simulation scenario">
+                <option value="plant_day" selected>Plant day</option>
+                <option value="demo">5-truck demo</option>
+              </select>
+            </label>
+            <label class="sim-heat-toggle sim-plant-opt" title="Start from a copy of the current yard, or from an empty yard">
+              <span>Start yard</span>
+              <select id="sim-start-yard" aria-label="Starting yard">
+                <option value="current" selected>Copy of current</option>
+                <option value="empty">Empty</option>
+              </select>
+            </label>
+            <label class="sim-heat-toggle sim-plant-opt" title="Material already in the yard at 06:00, in days of furnace consumption">
+              <span>Opening stock</span>
+              <select id="sim-opening" aria-label="Opening stock">
+                <option value="0">None</option>
+                <option value="0.5" selected>½ day</option>
+                <option value="1">1 day</option>
+              </select>
+            </label>
+            <label class="sim-heat-toggle sim-plant-opt" title="Planned: trucks follow what the recipes need (a plant buying to plan). Market: open-market mix with too little low-phosphorus scrap (stress test).">
+              <span>Truck mix</span>
+              <select id="sim-supply" aria-label="Truck mix">
+                <option value="planned" selected>Planned</option>
+                <option value="market">Market</option>
+              </select>
+            </label>
+            <label class="sim-heat-toggle sim-plant-opt" title="Same seed = same trucks, for comparing settings">
+              <span>Seed</span>
+              <input id="sim-seed" type="number" min="0" max="100000" step="1" value="1" aria-label="Scenario seed" style="width:64px">
+            </label>
+            <span class="sim-sandbox-note">Runs on a copy of the yard: your inventory is not changed.</span>
+          </div>
+
+          <div class="sim-stats-right">
+            <div class="sim-stat-chip">
+              <span class="chip-label">Queued Trucks</span>
+              <span class="chip-val" id="sim-trucks-count">0</span>
+            </div>
+            <div class="sim-stat-chip">
+              <span class="chip-label">Pending Events</span>
+              <span class="chip-val" id="sim-queue-count">0</span>
+            </div>
+            <div class="sim-stat-chip">
+              <span class="chip-label">Executed Events</span>
+              <span class="chip-val" id="sim-processed-count">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Queues Workspace (Trucks & Materials Queue + Overhead Cranes) -->
+        <div class="sim-queues-grid">
+          
+          <!-- Inbound Trucks & Materials Queue -->
+          <div class="sim-queue-card">
+            <div class="queue-card-header">
+              <div class="queue-title-group">
+                <span class="queue-title">Truck queue</span>
+                <span class="queue-badge" id="truck-queue-badge">0 Trucks Queued</span>
+              </div>
+              <span class="queue-sub">Trucks in arrival order, with what each carries and where it is now.</span>
+            </div>
+            <div class="trucks-queue-list" id="trucks-queue-list">
+              <div class="empty-queue-msg">No trucks in queue. Click "Start Simulation" to load inbound fleet.</div>
+            </div>
+          </div>
+
+          <!-- Overhead Cranes Telemetry & Physical Status -->
+          <div class="sim-cranes-card">
+            <div class="queue-card-header">
+              <div class="queue-title-group">
+                <span class="queue-title">Cranes</span>
+                <span class="queue-badge active">2 cranes</span>
+              </div>
+              <span class="queue-sub">Two overhead cranes on north and south runways, 1.5 m/s.</span>
+            </div>
+            
+            <div class="cranes-monitor-list">
+              <div class="crane-telemetry-item" id="crane-item-1">
+                <div class="crane-top-line">
+                  <div class="crane-name-tag">
+                    <span class="crane-tag-badge">CRANE-1</span>
+                    <span class="crane-sub-runway">North Track Runway</span>
+                  </div>
+                  <span class="crane-status-pill idle" id="crane-1-status">IDLE</span>
+                </div>
+                <div class="crane-task-desc" id="crane-1-detail">Position: (40.0m, 25.0m) &bull; Ready at Home Position</div>
+              </div>
+
+              <div class="crane-telemetry-item" id="crane-item-2">
+                <div class="crane-top-line">
+                  <div class="crane-name-tag">
+                    <span class="crane-tag-badge">CRANE-2</span>
+                    <span class="crane-sub-runway">South Track Runway</span>
+                  </div>
+                  <span class="crane-status-pill idle" id="crane-2-status">IDLE</span>
+                </div>
+                <div class="crane-task-desc" id="crane-2-detail">Position: (40.0m, 75.0m) &bull; Ready at Home Position</div>
+              </div>
+            </div>
+
+            <!-- Next Scheduled Discrete Events Priority Queue -->
+            <div class="pending-events-subcard">
+              <div class="pending-subcard-title">Next Scheduled Events (Priority Heap)</div>
+              <div class="pending-events-list" id="pending-events-list">
+                <div class="empty-pending-msg">Queue empty.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Live Yard Map (crane gantries) & Furnace Heat Board -->
+        <div class="sim-live-grid">
+          <div class="sim-queue-card yard-map-card">
+            <div class="queue-card-header">
+              <div class="queue-title-group">
+                <span class="queue-title">Yard map</span>
+                <span class="queue-badge" id="yard-map-clock">t = 00:00:00</span>
+              </div>
+              <span class="queue-sub">The bridge runs along the rails and the square marks the hook. A thin line shows the lift in progress.</span>
+            </div>
+            <div class="yard-map-wrap">
+              <svg id="yard-map" viewBox="-6 -8 112 116" role="img" aria-label="Yard schematic with bays, furnaces and crane positions"></svg>
+            </div>
+            <div class="yard-map-legend">
+              <span><i class="lg lg-bay"></i>Bay (fill level)</span>
+              <span><i class="lg lg-drain"></i>Draining</span>
+              <span><i class="lg lg-furnace"></i>Furnace (phase)</span>
+              <span><i class="lg lg-c1"></i>CRANE-1</span>
+              <span><i class="lg lg-c2"></i>CRANE-2</span>
+            </div>
+            <div class="gps-bar" id="gps-bar">
+              <span class="gps-bar-title" title="Simulated: the crane follows its planned lifts. GPS: the crane follows a GPS unit (or phone) mounted on it.">Crane position</span>
+              <div class="gps-cranes" id="gps-cranes"></div>
+              <button type="button" class="cctv-config-btn" id="btn-gps-setup" hidden>GPS setup</button>
+            </div>
+          </div>
+          <div class="sim-queue-card">
+            <div class="queue-card-header">
+              <div class="queue-title-group">
+                <span class="queue-title">Furnace heats</span>
+                <span class="queue-badge" id="heat-board-badge">0 heats</span>
+              </div>
+              <span class="queue-sub">Each heat from charging to tap, with its chemistry at tap.</span>
+            </div>
+            <div class="heat-board" id="heat-board">
+              <div class="empty-queue-msg">Start the simulation with "Furnace heat schedule" enabled to run heats.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timestamped Event Execution Log Stream -->
+        <div class="sim-timeline-card">
+          <div class="timeline-header">
+            <span class="timeline-title">Event log</span>
+            <span class="timeline-count" id="timeline-count-label">0 events recorded</span>
+          </div>
+          <div class="sim-timeline" id="sim-timeline-stream">
+            <div class="empty-timeline-msg">Click "Start Simulation" to initialize the discrete event sequence.</div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =========================================================================
+           CCTV FOOTAGE (RTSP/HTTP cameras re-streamed by the server, see vision/cctv.py)
+           ========================================================================= -->
+      <section class="simulation-section" id="cctv-panel">
+        <div class="sim-header">
+          <div class="sim-header-left">
+            <div class="sim-badge">Cameras</div>
+            <div>
+              <h2 class="sim-title">CCTV</h2>
+              <p class="sim-subtitle">Live feeds from the yard and melt shop. An admin sets each camera's RTSP or HTTP address; click a feed to watch it full screen.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cctv-grid" id="cctv-grid">
+          <div class="empty-queue-msg">Loading cameras&hellip;</div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- GPS Crane Tracking Setup Dialog (admin) -->
+  <dialog class="auth-dialog auth-dialog-wide" id="dialog-gps">
+    <form class="auth-form" id="form-gps" novalidate>
+      <div class="dialog-header">
+        <h2 class="dialog-title">GPS crane tracking</h2>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Close">&times;</button>
+      </div>
+      <ol class="gps-steps">
+        <li>Install <strong>Traccar Client</strong> (Android / iOS) on a phone, or use any GPS tracker that speaks the OsmAnd protocol.</li>
+        <li>In the app, set <strong>Device identifier</strong> to <code>CRANE-1</code> or <code>CRANE-2</code>, <strong>Frequency</strong> to 1&ndash;2 s, <strong>Location accuracy</strong> to high, and <strong>Server URL</strong> to:
+          <div class="gps-url-row"><code id="gps-url">&hellip;</code><button type="button" class="cctv-config-btn" id="btn-gps-copy">Copy</button></div>
+          <span class="dialog-hint" id="gps-url-hint"></span>
+        </li>
+        <li>Start the service in the app, then switch that crane to <strong>GPS</strong> under the yard map.</li>
+        <li>Stand where the crane should appear and calibrate: that spot becomes the yard centre (50 m, 50 m).
+          <div class="gps-url-row" id="gps-calibrate-buttons"></div>
+        </li>
+      </ol>
+      <div class="form-row">
+        <div class="auth-field flex-1">
+          <label for="gps-rotation">Yard x-axis bearing (&deg;)</label>
+          <input id="gps-rotation" type="number" min="-360" max="360" step="1" title="Compass direction of the yard's x-axis: 90 = east, so north is up on the map">
+        </div>
+        <div class="auth-field flex-1">
+          <label for="gps-scale">Scale (yard m per real m)</label>
+          <input id="gps-scale" type="number" min="0.1" max="1000" step="0.1" title="1 = true size. 5 = walking 20 m crosses the whole 100 m yard (handy for a demo)">
+        </div>
+      </div>
+      <div class="auth-error" id="gps-error" role="alert" hidden></div>
+      <p class="dialog-hint">GPS needs open sky (accuracy about 3&ndash;5 m on a phone). Under a melt-shop roof, use laser distance meters or rail encoders feeding the same device URL.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" id="btn-gps-token" title="Old device URLs stop working">New device URL</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Change Password Dialog -->
+  <dialog class="auth-dialog" id="dialog-change-password">
+    <form class="auth-form" id="form-change-password" method="dialog" novalidate>
+      <div class="dialog-header">
+        <h2 class="dialog-title">Change password</h2>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Close">&times;</button>
+      </div>
+      <div class="auth-field">
+        <label for="input-current-password">Current password</label>
+        <input id="input-current-password" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="auth-field">
+        <label for="input-new-password">New password</label>
+        <input id="input-new-password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+      </div>
+      <div class="auth-error" id="change-password-error" role="alert" hidden></div>
+      <p class="dialog-hint">Other devices signed in to this account will be signed out.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary">Update password</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- User Management Dialog (admin) -->
+  <dialog class="auth-dialog auth-dialog-wide" id="dialog-users">
+    <div class="dialog-header">
+      <h2 class="dialog-title">Plant users</h2>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close">&times;</button>
+    </div>
+    <p class="dialog-hint">Viewer: read-only &bull; Operator: placements &amp; simulation &bull; Admin: yard reset &amp; user management</p>
+    <div class="users-table-wrap">
+      <table class="users-table">
+        <thead>
+          <tr><th>User</th><th>Role</th><th>Created</th><th></th></tr>
+        </thead>
+        <tbody id="users-table-body"></tbody>
+      </table>
+    </div>
+    <form class="add-user-form" id="form-add-user" novalidate>
+      <input id="new-user-username" type="text" placeholder="username" autocapitalize="none" spellcheck="false" required>
+      <input id="new-user-password" type="password" placeholder="initial password" autocomplete="new-password" required>
+      <select id="new-user-role">
+        <option value="viewer">Viewer</option>
+        <option value="operator" selected>Operator</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Add user</button>
+    </form>
+    <div class="auth-error" id="users-error" role="alert" hidden></div>
+  </dialog>
+
+  <!-- Minimal Toast Notification -->
+  <div id="toast" class="toast-msg"></div>
+
+  <script src="/static/auth-ui.js"></script>
+  <script src="/static/app.js"></script>
+  <script src="/static/yard-map.js"></script>
+  <script src="/static/schedule.js"></script>
+  <script src="/static/cctv.js"></script>
+  <script src="/static/gps.js"></script>
+</body>
+</html>

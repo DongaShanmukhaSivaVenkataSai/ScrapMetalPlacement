@@ -1,0 +1,24 @@
+{
+  "cameras": [
+    {
+      "camera_id": "CAM-01",
+      "name": "Inbound Gate & Weighbridge",
+      "url": "rtsp://10.50.11.195:8554/cam"
+    },
+    {
+      "camera_id": "CAM-02",
+      "name": "Zone A \u00b7 Steel Scrap Bays",
+      "url": "rtsp://10.50.11.195:8554/cam"
+    },
+    {
+      "camera_id": "CAM-03",
+      "name": "Zone B/D \u00b7 Sponge Iron & Cast Iron",
+      "url": "rtsp://10.50.43.35/cam"
+    },
+    {
+      "camera_id": "CAM-04",
+      "name": "Melt Shop \u00b7 Furnaces F1\u2013F4",
+      "url": "rtsp://10.231.133.231:8554/cam"
+    }
+  ]
+}
