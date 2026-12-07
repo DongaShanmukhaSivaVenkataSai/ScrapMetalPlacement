@@ -1,4 +1,4 @@
-# Problem 2: Scrap Metal Warehouse & Yard Placement System
+Scrap Metal Warehouse & Yard Placement System
 
 An intelligent, multi-objective scrap metal placement optimization and Discrete Event Simulation (DES) system tailored for electric arc & induction furnace steel mills.
 
