@@ -28,3 +28,9 @@ env/
 # Coverage
 .coverage
 htmlcov/
+
+# Local runtime data
+data/users.json
+data/cameras.json
+data/gps.json
+data/audit_log.jsonl
